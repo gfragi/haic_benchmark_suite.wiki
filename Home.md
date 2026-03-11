@@ -4,7 +4,7 @@
 > An open-source web platform to evaluate, measure, and monitor Human-AI Collaboration (HAIC).
 
 <!-- SCREENSHOT PLACEHOLDER -->
-> 📸 **Screenshot:** Home page / dashboard overview showing the main navigation sidebar and landing screen.
+> ![Home page / dashboard overview](./figures/landing_page.png) showing the main navigation sidebar and landing screen.
 
 ---
 
@@ -44,8 +44,13 @@ The platform is built on **FastAPI** (backend), **Vue 3 / Vuetify** (frontend), 
 
 ## Architecture Overview
 
-<!-- SCREENSHOT PLACEHOLDER -->
-> 📸 **Screenshot:** `haic_mvp_architecture.png` — the architecture diagram already in the repository root. Embed it here.
+> ![Architecture Diagram](./figures/arch_overview_L1.png) The HAIC Benchmark Suite architecture showing the backend (FastAPI), frontend (Vue), PostgreSQL database, and MinIO object storage.
+
+### Level 3 - Metrics Computation
+
+The core of the platform is the metrics computation engine, which processes ingested logs to compute a comprehensive set of HAIC metrics. This includes:
+
+>![Metrics computations](./figures/level_3_metrics_core.png)
 
 The backend runs on `http://localhost:8000` and exposes a REST API (Swagger UI at `/docs`).
 The frontend runs on `http://localhost:8080`.
