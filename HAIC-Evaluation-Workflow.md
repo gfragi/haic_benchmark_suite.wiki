@@ -21,8 +21,8 @@ The HAIC Evaluation is the central feature of the platform. It covers the full c
 | 4 | View & Analyse Results | — |
 | 5 | Generate Reports & Export Data | — |
 
-<!-- SCREENSHOT PLACEHOLDER -->
-> 📸 **Screenshot:** The Configuration list view showing multiple configurations with their status badges (pending, running, completed).
+> ![Configuration List View](./figures/configurations_list.png)
+ The Configuration list view showing multiple configurations with their status badges (pending, running, completed).
 
 ---
 
@@ -47,8 +47,6 @@ An Evaluation Configuration defines the context of your experiment. Every log an
 
 4. Click **Save**. The configuration is created with status `pending`.
 
-<!-- SCREENSHOT PLACEHOLDER -->
-> 📸 **Screenshot:** The New Configuration wizard form, fields filled in with an example (e.g., "CT Scan Diagnosis").
 
 > **Tip:** After saving, the wizard automatically prompts you to upload a log file — you can proceed directly to Step 2 without leaving the page.
 
@@ -85,7 +83,7 @@ Two ingestion methods are supported.
 4. The system validates the file, stores it in MinIO, and links it to the configuration.
 
 <!-- SCREENSHOT PLACEHOLDER -->
-> 📸 **Screenshot:** The Log Ingestion page showing the configuration dropdown and file upload button, with a successfully uploaded file listed below.
+> ![Log Upload](/figures/config_upload_log.png) The Log Ingestion page showing the configuration dropdown and file upload button.
 
 ### Method B — Register via API (Live / Streaming Integration)
 
@@ -138,19 +136,7 @@ Content-Type: application/json
 | `ai_model_data` | object | Model metadata: name, training data, inference time. |
 | `decisions` | array | Sequence of timestamped human/AI decision events (used for core metrics). |
 
-### Log Generation Tool (Synthetic Data)
 
-For testing or demos, use the built-in **Log Generator** (sidebar → *Log Generator*):
-
-- **Application Type** — select a predefined domain (e.g., `smart_cities`).
-- **Date Range** — start and end dates for generated entries.
-- **Number of Logs** — how many session entries to produce.
-- **Model Version Range** — simulate different AI model version behaviours.
-
-<!-- SCREENSHOT PLACEHOLDER -->
-> 📸 **Screenshot:** The Log Generator form with the application type dropdown, date pickers, and number of logs field.
-
-Generated logs match the platform's JSON schema and can be directly uploaded via the Log Ingestion interface.
 
 ---
 
@@ -165,8 +151,7 @@ Once at least one log file is ingested, you can trigger evaluation. The platform
 3. Evaluation runs as a background task. Navigate to **Results** to monitor completion.
 4. When complete, status changes to `completed`.
 
-<!-- SCREENSHOT PLACEHOLDER -->
-> 📸 **Screenshot:** Configuration detail page showing the "Evaluate" button and the status badge transitioning from "pending" to "running".
+
 
 ### Via the REST API
 
@@ -204,23 +189,14 @@ Results are organised into six categories covering the full spectrum of HAIC qua
 - **Core Metrics by Agent** — breakdown by agent type (human vs. AI).
 - **Visualisation Page** — time-series and trend charts across evaluation dates.
 
-<!-- SCREENSHOT PLACEHOLDER -->
-> 📸 **Screenshot:** Evaluation result detail page showing grouped metric bar charts across two AI model versions.
 
 <!-- SCREENSHOT PLACEHOLDER -->
-> 📸 **Screenshot:** Core Metrics Summary panel showing pillar scores (effectiveness, efficiency, collaboration, trust).
+> ![Results Page](./figures/results_dashboard.png) Core Metrics Summary panel showing scores.
+
 
 ---
 
-## Step 5 — Generate Reports & Export Data
-
-### PDF Report
-
-```http
-GET /reporting/generate-report
-```
-
-Or navigate to **Reports** in the sidebar → click **Generate Report**. A PDF summarising all evaluation results is produced and downloaded.
+## Step 5 — Export Data
 
 ### Aggregated Data
 
@@ -237,7 +213,7 @@ GET /logs/download/{config_id}?object_key=..  # get a pre-signed download URL
 ```
 
 <!-- SCREENSHOT PLACEHOLDER -->
-> 📸 **Screenshot:** The Reports page showing the "Generate Report" button and a list of previously generated reports.
+> ![Results Page](./figures/results_report.png)  The generated report list showing detailed evaluation results.
 
 ---
 

@@ -59,10 +59,11 @@ Scale: **1** (Strongly Disagree) → **5** (Strongly Agree)
 
 ### Via the Public Survey Page (UI)
 
-Pilot administrators can share the public survey URL with end users. No login is required.
+Pilot administrators can share the public survey URL with end users. No login is required, for the end users.
 
-<!-- SCREENSHOT PLACEHOLDER -->
-> 📸 **Screenshot:** The public survey page (`/survey`) showing the SUS questions with 1–5 radio buttons and the ethics section below.
+
+![SUS Survey Page](./figures/sus_public_link.png)
+
 
 ### Via the REST API
 
@@ -116,8 +117,7 @@ Content-Type: application/json
 
 Navigate to **SUS Dashboard** in the sidebar to view aggregated survey results.
 
-<!-- SCREENSHOT PLACEHOLDER -->
-> 📸 **Screenshot:** The SUS Dashboard in "Versions" mode showing a bar chart of avg_sus and avg_ethics scores across versions v1.0, v1.5, and v2.0 for a selected pilot.
+![SUS Dashboard — Versions Mode](./figures/sus_se_versions.png)
 
 ### Comparison Modes
 
@@ -130,8 +130,7 @@ Navigate to **SUS Dashboard** in the sidebar to view aggregated survey results.
 
 **Pilots Mode** — compare scores across multiple pilot deployments. Useful for cross-domain benchmarking when the same platform runs in different contexts.
 
-<!-- SCREENSHOT PLACEHOLDER -->
-> 📸 **Screenshot:** The SUS Dashboard in "Pilots" mode comparing SmartEnergy, SmartTicketing, and CTScan pilots side-by-side.
+
 
 ### Dashboard Controls
 
@@ -162,8 +161,7 @@ GET /survey/compare?pilot_tag=SmartEnergy&version_a=v1.5&version_b=v2.0
 }
 ```
 
-<!-- SCREENSHOT PLACEHOLDER -->
-> 📸 **Screenshot:** The Compare Versions view showing version A vs version B with SUS and ethics scores displayed side-by-side with delta indicators.
+![SUS Analytics Page](./figures/sus_analytics.png)
 
 ---
 
